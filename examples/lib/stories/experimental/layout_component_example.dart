@@ -131,6 +131,24 @@ layouts to reflect the chosen values.
         paddingControls,
         rowDemo,
         columnDemo,
+        RowComponent(
+          size: defaultSize,
+          children: [
+            TextComponent(text: 'Before'),
+            ExpandedComponent(
+              child: TextComponent(
+                text: 'Expanded',
+                anchor: Anchor.center,
+                textRenderer: TextPaint(
+                  style: const TextStyle(
+                    backgroundColor: Colors.red,
+                  ),
+                ),
+              ),
+            ),
+            TextComponent(text: 'After'),
+          ],
+        ),
       ],
     );
     world.add(

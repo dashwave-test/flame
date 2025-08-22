@@ -169,6 +169,23 @@ abstract class LinearLayoutComponent extends LayoutComponent {
   void _layoutMainAxis() {
     final mainAxisVectorIndex = direction.mainAxisVectorIndex;
     final availableSpace = size[mainAxisVectorIndex];
+
+    final expandedChildren =
+        positionChildren.whereType<ExpandedComponent>().toList(growable: false);
+    if (expandedChildren.isNotEmpty) {
+      final nonExpandedChildren = positionChildren
+          .whereNot((c) => c is ExpandedComponent)
+          .toList(growable: false);
+      final nonExpandedSize = nonExpandedChildren
+          .map((c) => c.size[mainAxisVectorIndex])
+          .sum;
+      final expandableSpace = availableSpace - nonExpandedSize - _gapSpace;
+      final spacePerExpandedChild = expandableSpace / expandedChildren.length;
+      for (final child in expandedChildren) {
+        child.size[mainAxisVectorIndex] = spacePerExpandedChild;
+      }
+    }
+
     final unoccupiedSpace = availableSpace - _mainAxisOccupiedSpace;
     final freeSpace = unoccupiedSpace - _gapSpace;
     // Execute gap override. Internally, only does so if applicable.

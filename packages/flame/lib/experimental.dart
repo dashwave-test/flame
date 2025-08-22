@@ -18,6 +18,7 @@ export 'src/experimental/geometry/shapes/rectangle.dart' show Rectangle;
 export 'src/experimental/geometry/shapes/rounded_rectangle.dart'
     show RoundedRectangle;
 export 'src/experimental/geometry/shapes/shape.dart' show Shape;
+export 'src/experimental/expanded_component.dart' show ExpandedComponent;
 export 'src/experimental/layout_component.dart' show LayoutComponent;
 export 'src/experimental/linear_layout_component.dart'
     show LinearLayoutComponent, Direction;
